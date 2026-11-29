@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="نتائج الشد">
+<meta name="apple-mobile-web-app-title" content="ئەنجامی شەد">
 <meta name="theme-color" content="#3a2a20">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>نتائج لعبة الشد</title>
+<title>ئەنجامی یاری شەد</title>
 <style>
 :root{
   --bg:#3a2a20; --paper:#d9ecf2; --ink:#2a1f3d; --muted:#5d6e7a; --lead:#12803f;
@@ -86,19 +86,19 @@ textarea::placeholder{color:var(--muted); font-weight:400; font-size:17px}
 <div class="wrap">
   <div class="note">
     <div class="grid head">
-      <textarea id="na" rows="2" placeholder="أسماء الفريق الأول" aria-label="أسماء الفريق الأول"></textarea>
-      <textarea id="nb" rows="2" placeholder="أسماء الفريق الثاني" aria-label="أسماء الفريق الثاني"></textarea>
+      <textarea id="na" rows="2" placeholder="ناوی تیپی یەکەم" aria-label="ناوی تیپی یەکەم"></textarea>
+      <textarea id="nb" rows="2" placeholder="ناوی تیپی دووەم" aria-label="ناوی تیپی دووەم"></textarea>
     </div>
     <div id="rows"></div>
-    <div class="cap">المجموع</div>
+    <div class="cap">کۆی گشتی</div>
     <div class="tot"><div id="ta">0</div><div id="tb">0</div></div>
     <div class="info">
       <div id="msgs"></div>
     </div>
   </div>
   <div class="btns">
-    <button id="undo" type="button">↩ حذف آخر نتيجة</button>
-    <button id="reset" type="button">🔄 جولة جديدة</button>
+    <button id="undo" type="button">↩ سڕینەوەی دوا ئەنجام</button>
+    <button id="reset" type="button">🔄 دەوری نوێ</button>
   </div>
   <div id="offl" style="margin-top:14px;text-align:center;font-size:14px;color:#c9b8a8"></div>
 </div>
@@ -129,7 +129,7 @@ textarea::placeholder{color:var(--muted); font-weight:400; font-size:17px}
 
   function nm(i){
     var n = (state.names[i] || '').trim().replace(/\s*\n+\s*/g, ' و ');
-    return n || (i ? 'الفريق الثاني' : 'الفريق الأول');
+    return n || (i ? 'تیپی دووەم' : 'تیپی یەکەم');
   }
 
   function renderInfo(t){
@@ -139,10 +139,10 @@ textarea::placeholder{color:var(--muted); font-weight:400; font-size:17px}
     if (diff > 0) {
       var lag = t[0] < t[1] ? 0 : 1;
       d.className = 'msg need';
-      d.textContent = nm(lag) + '  يحتاج ' + diff + ' 😂🙄 نقطة';
+      d.textContent = nm(lag) + ' پێویستی بە ' + diff + ' 😂🙄 خاڵە';
     } else if (t[0] > 0) {
       d.className = 'msg gap';
-      d.textContent = ' لاواعيب قوي انتو 😎 النتيجة متعادلة';
+      d.textContent = ' زۆر یاریزانن ئێوە 😎 ئەنجام یەکسانە';
     } else return;
     box.appendChild(d);
   }
@@ -171,7 +171,7 @@ textarea::placeholder{color:var(--muted); font-weight:400; font-size:17px}
       inp.maxLength = 6;
       inp.value = state.rows[idx][i];
       inp.classList.toggle('x', isX(inp.value));
-      inp.setAttribute('aria-label', (i ? 'نتيجة الفريق الثاني' : 'نتيجة الفريق الأول') + ' - سطر ' + (idx+1));
+      inp.setAttribute('aria-label', (i ? 'ئەنجامی تیپی دووەم' : 'ئەنجامی تیپی یەکەم') + ' - دێڕی ' + (idx+1));
       inp.addEventListener('focus', function(){ setTimeout(function(){ try { inp.select(); } catch (e) {} }, 0); });
       inp.addEventListener('input', function(){
         var raw = inp.value;
@@ -225,13 +225,13 @@ textarea::placeholder{color:var(--muted); font-weight:400; font-size:17px}
   resetBtn.addEventListener('click', function(){
     if (timer) {
       clearTimeout(timer); timer = null;
-      resetBtn.textContent = '🔄 جولة جديدة'; resetBtn.classList.remove('warn');
+      resetBtn.textContent = '🔄 دەوری نوێ'; resetBtn.classList.remove('warn');
       state.rows = [['','']];
       render();
     } else {
-      resetBtn.textContent = 'اضغط مرة ثانية للتأكيد'; resetBtn.classList.add('warn');
+      resetBtn.textContent = 'جارێکی تر دابگرە بۆ دڵنیابوونەوە'; resetBtn.classList.add('warn');
       timer = setTimeout(function(){
-        timer = null; resetBtn.textContent = '🔄 جولة جديدة'; resetBtn.classList.remove('warn');
+        timer = null; resetBtn.textContent = '🔄 دەوری نوێ'; resetBtn.classList.remove('warn');
       }, 3000);
     }
   });
@@ -245,12 +245,12 @@ function say(t){ if (st) st.textContent = t; }
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; })
     .then(function(){
-      say(navigator.serviceWorker.controller ? '✅ جاهز للعمل بدون إنترنت' : '✅ تم التخزين — أغلق التطبيق وافتحه مرة ثانية');
+      say(navigator.serviceWorker.controller ? '✅ ئامادەیە بۆ کارکردن بەبێ ئینتەرنێت' : '✅ خەزن کرا — ئەپەکە دابخە و دووبارە بیکەرەوە');
     })
-    .catch(function(){ say('⚠️ تعذر تفعيل العمل بدون إنترنت'); });
-  navigator.serviceWorker.addEventListener('controllerchange', function(){ say('✅ جاهز للعمل بدون إنترنت'); });
+    .catch(function(){ say('⚠️ کاراکردنی کارکردن بەبێ ئینتەرنێت سەرکەوتوو نەبوو'); });
+  navigator.serviceWorker.addEventListener('controllerchange', function(){ say('✅ ئامادەیە بۆ کارکردن بەبێ ئینتەرنێت'); });
 } else {
-  say('⚠️ هذا المتصفح لا يدعم العمل بدون إنترنت');
+  say('⚠️ ئەم وێبگەڕە پشتگیری کارکردن بەبێ ئینتەرنێت ناکات');
 }
 </script>
 </body>
